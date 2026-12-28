@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff0033" />
+  <title>نزار تيوب</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./icon-192.png" alt="نزار تيوب" width="36" height="36" />
+      <span>نزار تيوب</span>
+    </div>
+    <label class="upload-btn" for="fileInput">+ ملفات MP3</label>
+    <input type="file" id="fileInput" accept="audio/*,.mp3" multiple hidden />
+  </header>
+
+  <main class="container">
+    <section class="search-box">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="ابحث في الإنترنت أو ملفاتك (أغنية، فنان، زامل...)"
+        autocomplete="off"
+      />
+    </section>
+
+    <section class="tabs">
+      <button type="button" class="tab active" data-tab="all">الكل</button>
+      <button type="button" class="tab" data-tab="local">ملفاتي</button>
+      <button type="button" class="tab" data-tab="online">الإنترنت</button>
+    </section>
+
+    <p id="statusMsg" class="status-msg">جاهز — أضف ملفات MP3 أو ابحث في الإنترنت.</p>
+    <section id="resultsContainer" class="results-grid"></section>
+  </main>
+
+  <footer class="player-bar">
+    <div class="player-meta">
+      <img id="playerCover" src="./icon-192.png" alt="" width="48" height="48" />
+      <div>
+        <div id="nowPlayingTitle">لم يتم تشغيل مقطع بعد</div>
+        <div id="nowPlayingArtist" class="muted">اختر مقطعاً من القائمة</div>
+      </div>
+    </div>
+    <audio id="audioPlayer" controls preload="metadata"></audio>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
